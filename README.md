@@ -16,9 +16,7 @@ Stop re-downloading 16 GB full-model forks to fix a 64-column MLP reasoning loop
 ## Installation
 
 ```bash
-pip install wsphub
-# or run without installing globally:
-pipx run wsphub --help
+pip install https://github.com/GhazwanAlemara/wsphub/releases/download/v2.1.0/wsphub-2.1.0-py3-none-any.whl
 ```
 
 Both `wsp` and `wsphub` CLI entrypoints are installed automatically.
