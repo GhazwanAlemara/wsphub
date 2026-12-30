@@ -21,6 +21,21 @@ pip install https://github.com/GhazwanAlemara/wsphub/releases/download/v2.1.0/ws
 
 Both `wsp` and `wsphub` CLI entrypoints are installed automatically.
 
+## Read a local patch summary
+
+```bash
+wsp info ./patch.wsp
+```
+
+The table shows the patch ID, version, base revision, Ed25519 key ID and change
+counts. The **Delta bytes** row shows the size of the uncompressed `deltas.bin`
+payload. The **Archive bytes** row shows the entire file size on disk, including
+the manifest and any configuration files. A configuration-only patch can have
+zero delta bytes.
+
+The command reads the local archive without extracting files to disk. Use
+`wsp inspect` for JSON or `wsp verify` with a trusted key to check the signature.
+
 ---
 
 ## Quickstart
