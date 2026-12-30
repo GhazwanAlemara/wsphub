@@ -1,0 +1,11 @@
+[
+  "tests/test_cli_info.py::PatchInfoTest::test_config_only_patch_and_json_inspection",
+  "tests/test_cli_info.py::PatchInfoTest::test_info_summarizes_signed_patch_without_writing_files",
+  "tests/test_exporter.py::OllamaModelfileTests::test_embedded_delimiter_cannot_end_template_early",
+  "tests/test_exporter.py::OllamaModelfileTests::test_multiline_chat_template_is_preserved",
+  "tests/test_exporter.py::OllamaModelfileTests::test_no_optional_directives_by_default",
+  "tests/test_exporter.py::OllamaModelfileTests::test_stop_order_duplicates_and_escaping",
+  "tests/test_w2_cli_and_format.py::test_column_sparse_64col_qwen_geometry_cow_and_bit_exact_revert",
+  "tests/test_w2_cli_and_format.py::test_sharded_row_sparse_dense_slice_low_rank_and_p0_config_roundtrip",
+  "tests/test_w2_cli_and_format.py::test_signature_tamper_crl_revocation_hf_cache_guard_and_in_memory_patch"
+]
