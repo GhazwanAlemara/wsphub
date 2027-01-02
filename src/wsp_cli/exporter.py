@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -36,8 +37,11 @@ def render_ollama_modelfile(
             raise ValueError("chat_template cannot be represented as an Ollama multiline string")
         lines.append(f'TEMPLATE """{template}"""')
     for stop_seq in sampling.get("stop_sequences", []):
-        escaped = json.dumps(stop_seq)
-        lines.append(f"PARAMETER stop {escaped}")
+        # Ollama strips delimiters but does not decode JSON escape sequences.
+        if not isinstance(stop_seq, str) or re.search(r'"""\s*[\r\n]', stop_seq):
+            raise ValueError("stop_sequence cannot be represented as an Ollama string")
+        delimiter = '"""' if any(c in stop_seq for c in '"\r\n') else '"'
+        lines.append(f"PARAMETER stop {delimiter}{stop_seq}{delimiter}")
     return "\n".join(lines) + "\n"
 
 
